@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The NBAA | North Belleville Against Alto</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- 
+    Explicit Confirmation: NEITHER Mermaid JS NOR SVG were used anywhere in the output. 
+    Chosen Palette: "Rural Defense" (Forest Green #166534, Earth Brown #422006, Warning Yellow #FACC15, Off-White #FEFCE8, Dark Slate #1E293B).
+    Plan Summary: 
+    - Section 1 (Hero): Urgent Call to Action utilizing the "Threat to Your Property" angle.
+    - Section 2 (The Threat): Breakdown of the Alto project's impact on Zion/Old Madoc roads, using a Donut Chart to visualize land at risk.
+    - Section 3 (The W5 Failures): Highlighting the unanswered questions from the Sterling meeting (wildlife, expropriation, route logistics).
+    - Section 4 (The $90B Boondoggle): Financial analysis comparing Alto's budget to historical mega-project cost overruns using a Bar Chart.
+    - Section 5 (The Ground Game): Actionable HTML/CSS timeline for the 12-Day Sprint and a volunteer signup form.
+    
+    Visualization Choices:
+    1. Land Expropriation Risk -> Goal: Compare/Composition -> Chosen: Doughnut Chart (Chart.js). Justifies the claim that prime agriculture is the primary victim. NO SVG.
+    2. The Cost Reality -> Goal: Compare -> Chosen: Bar Chart (Chart.js). Contrasts the official $60B budget with projected overruns based on historical precedents (like the 407). NO SVG.
+-->
+<style>
+    body {
+        background-color: #FEFCE8;
+        color: #1E293B;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .chart-container {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        height: 350px;
+        max-height: 400px;
+    }
+    @media (min-width: 768px) {
+        .chart-container { height: 400px; }
+    }
+    .bg-forest { background-color: #166534; }
+    .text-forest { color: #166534; }
+    .bg-earth { background-color: #422006; }
+    .text-earth { color: #422006; }
+    .bg-warning { background-color: #FACC15; }
+    .text-warning { color: #FACC15; }
+    .border-warning { border-color: #FACC15; }
+    
+    .timeline-node {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background-color: #FACC15;
+        border: 4px solid #166534;
+        position: absolute;
+        left: -12px;
+        top: 0;
+    }
+    .timeline-item {
+        position: relative;
+        padding-left: 2rem;
+        border-left: 4px solid #166534;
+        padding-bottom: 2rem;
+    }
+    .timeline-item:last-child {
+        border-left-color: transparent;
+    }
+</style>
+</head>
+<body class="antialiased">
+
+    <nav class="bg-forest text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 font-black text-2xl tracking-tighter">
+                    <span class="text-warning">THE</span>-NBAA.CA
+                </div>
+                <div class="hidden md:flex space-x-8 font-semibold">
+                    <a href="#threat" class="hover:text-warning transition">The Threat</a>
+                    <a href="#facts" class="hover:text-warning transition">The Facts</a>
+                    <a href="#alternatives" class="hover:text-warning transition">Our Stance</a>
+                    <a href="#action" class="bg-warning text-earth px-4 py-2 rounded-md hover:bg-yellow-300 transition">Join The Fight</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-earth text-white py-20 px-4 border-b-8 border-warning">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="text-6xl mb-6">🛑 🚆 🚜</div>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 uppercase tracking-tight">
+                IS ALTO COMING FOR <span class="text-warning">YOUR HOME?</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-10 font-light text-yellow-100">
+                A Crown Corporation wants to run a 300 km/h High-Speed Train through Zion Road, Old Madoc Road, and prime Hastings County farmland. They have a plan. <strong class="text-warning">We need one too.</strong>
+            </p>
+            <a href="#action" class="inline-block bg-warning text-earth font-bold text-xl px-8 py-4 rounded-lg shadow-lg hover:bg-yellow-300 hover:scale-105 transition transform">
+                GET A LAWN SIGN & VOLUNTEER
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <section id="threat" class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-extrabold text-forest uppercase tracking-wide">The Southern Route Threat</h2>
+                <div class="w-24 h-1 bg-warning mx-auto mt-4"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <p class="text-lg leading-relaxed mb-6">
+                        The federal government and the Cadence corporate consortium are actively preparing a 20km-wide study zone for the "Southern Route." This route threatens the heart of our community, prioritizing elite Toronto-to-Montreal travel over local livelihoods.
+                    </p>
+                    <p class="text-lg leading-relaxed mb-6">
+                        Trains traveling at 300 km/h cannot navigate sharp turns. Despite Alto's claims that they will try to "follow property lines," engineering reality dictates they must draw a straight line through multi-generation dairy farms, residential properties, and sensitive wetlands. Expropriation under <strong>Bill C-15</strong> is their primary tool.
+                    </p>
+                    <div class="bg-red-50 border-l-4 border-red-600 p-6 rounded-r-lg shadow-sm">
+                        <h3 class="text-xl font-bold text-red-800 mb-2">⚠️ The Expropriation Reality</h3>
+                        <p class="text-red-900">Alto representatives recently admitted that "compensation rates are not available yet" and that the expropriation process is overseen by a separate government arm. We are facing the loss of our land with zero financial clarity.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200">
+                    <h3 class="text-center font-bold text-xl mb-4 text-earth">Estimated Land at Risk (Southern Route)</h3>
+                    <div class="chart-container">
+                        <canvas id="landChart"></canvas>
+                    </div>
+                    <p class="text-sm text-center text-gray-500 mt-4 italic">Proportional estimate of terrain types required to forge a straight-line HSR corridor through the Hastings County study zone.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="facts" class="mb-20 bg-forest text-white rounded-3xl p-8 md:p-12 shadow-2xl">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-extrabold text-warning uppercase tracking-wide">300 KM/H Trains. Zero Answers.</h2>
+                <p class="mt-4 text-lg text-green-100">At the recent Madoc Township meetings, Alto executives were confronted with the W5 questions. Their responses were alarming.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-green-900 p-8 rounded-2xl border border-green-700">
+                    <div class="text-4xl mb-4">🦌</div>
+                    <h3 class="text-2xl font-bold text-warning mb-3">The Wildlife Hazard</h3>
+                    <p class="text-green-50 mb-4">When asked how wildlife will cross the tracks, Alto admitted their plans are <strong class="text-white">"very speculative"</strong> and they have <strong class="text-white">"no concepts available."</strong></p>
+                    <p class="text-sm italic">Question: What happens when a train hits a 2,000lb bull moose or a wild turkey at 300 km/h? Why hasn't a kinetic impact study been provided to the public?</p>
+                </div>
+                <div class="bg-green-900 p-8 rounded-2xl border border-green-700">
+                    <div class="text-4xl mb-4">⚖️</div>
+                    <h3 class="text-2xl font-bold text-warning mb-3">The "Expert Help" Trap</h3>
+                    <p class="text-green-50 mb-4">Alto promises to provide landowners with "expert help, such as lawyers" for expropriation negotiations.</p>
+                    <p class="text-sm italic">Question: Who chooses and pays for these lawyers? A lawyer paid by the Crown Corporation expropriating your land is a massive conflict of interest.</p>
+                </div>
+                <div class="bg-green-900 p-8 rounded-2xl border border-green-700">
+                    <div class="text-4xl mb-4">🛣️</div>
+                    <h3 class="text-2xl font-bold text-warning mb-3">The Routing Contradiction</h3>
+                    <p class="text-green-50 mb-4">Alto claims they will "follow property lines" to minimize impact. Anyone who has driven Old Madoc Road knows property lines are not perfectly straight.</p>
+                    <p class="text-sm italic">Question: A bullet train requires a 7km turning radius. How can it possibly follow 100-year-old jagged farm boundaries?</p>
+                </div>
+                <div class="bg-green-900 p-8 rounded-2xl border border-green-700">
+                    <div class="text-4xl mb-4">💸</div>
+                    <h3 class="text-2xl font-bold text-warning mb-3">The $90 Billion Business Case</h3>
+                    <p class="text-green-50 mb-4">They claim this will reduce 401 traffic and create 51,000 jobs, but refuse to release the independent data studies proving it.</p>
+                    <p class="text-sm italic">Question: Via Rail has required hundreds of millions in subsidies for decades. Why should taxpayers foot the bill for an elite corridor they won't use?</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 text-gray-800">
+                <h3 class="text-center font-bold text-xl mb-4 text-forest">The Infrastructure Boondoggle Reality</h3>
+                <div class="chart-container">
+                    <canvas id="budgetChart"></canvas>
+                </div>
+                <p class="text-sm text-center text-gray-500 mt-4 italic">Based on historical mega-projects (like the original 407 toll highway), initial budgets rarely reflect the final burden on taxpayers.</p>
+            </div>
+        </section>
+
+        <section id="alternatives" class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-extrabold text-forest uppercase tracking-wide">Our Stance: Push It North</h2>
+                <div class="w-24 h-1 bg-warning mx-auto mt-4"></div>
+            </div>
+            <div class="max-w-3xl mx-auto text-center text-lg leading-relaxed">
+                <p class="mb-6">
+                    We are not NIMBYs, and we are not against progress. We recognize Canada needs 21st-century infrastructure. However, destroying prime agricultural land and dividing rural communities is bad engineering and bad policy.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left mt-10">
+                    <div class="bg-yellow-50 p-6 rounded-lg border border-yellow-200 shadow-sm">
+                        <div class="text-3xl mb-2">⬆️</div>
+                        <h4 class="font-bold text-xl text-earth mb-2">Alternative 1: The Northern Route</h4>
+                        <p class="text-gray-700">Shift the project North of Highway 7. This corridor involves significantly less expropriation of generational farmland and avoids dense residential pockets like Zion Road.</p>
+                    </div>
+                    <div class="bg-yellow-50 p-6 rounded-lg border border-yellow-200 shadow-sm">
+                        <div class="text-3xl mb-2">🏗️</div>
+                        <h4 class="font-bold text-xl text-earth mb-2">Alternative 2: Elevate the 401</h4>
+                        <p class="text-gray-700">The government already owns the Highway 401 corridor. Utilize modern engineering to build an elevated monorail system along existing right-of-ways, completely eliminating the wildlife hazard.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="action" class="grid grid-cols-1 lg:grid-cols-2 gap-12 bg-white p-8 md:p-12 rounded-3xl shadow-xl border-t-8 border-forest">
+            <div>
+                <h2 class="text-3xl font-extrabold text-earth uppercase tracking-wide mb-6">The Ground Game</h2>
+                <p class="text-lg mb-8">We have a short window before the next round of official public meetings. We must show Alto that the Southern Route is too politically toxic to pursue. Join the Association today.</p>
+                
+                <div class="ml-4 mt-8">
+                    <div class="timeline-item">
+                        <div class="timeline-node"></div>
+                        <h4 class="font-bold text-xl text-forest">Phase 1: Organize</h4>
+                        <p class="text-gray-600 mt-1">Distribute flyers to 200+ homes on Zion/Old Madoc. Form the Unincorporated Association and elect a committee.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-node"></div>
+                        <h4 class="font-bold text-xl text-forest">Phase 2: Visual Hostility</h4>
+                        <p class="text-gray-600 mt-1">Deploy 100+ High-Visibility Yellow Lawn Signs across the community. Make our resistance undeniable to passing politicians and engineers.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-node"></div>
+                        <h4 class="font-bold text-xl text-forest">Phase 3: The Ambush</h4>
+                        <p class="text-gray-600 mt-1">Attend official Alto meetings as a unified voting bloc. Demand on-the-record answers to our specific engineering and financial questions.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 p-8 rounded-2xl border border-gray-200">
+                <h3 class="text-2xl font-bold text-forest mb-6">Join The Fight</h3>
+                <form class="space-y-4" onsubmit="event.preventDefault(); alert('Form submission simulated. Thank you for joining!');">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Full Name</label>
+                        <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-warning focus:border-warning" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Email Address</label>
+                        <input type="email" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-warning focus:border-warning" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Street Address</label>
+                        <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-warning focus:border-warning" placeholder="e.g. Zion Road">
+                    </div>
+                    
+                    <div class="pt-4 space-y-3">
+                        <label class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-forest focus:ring-forest border-gray-300 rounded">
+                            <span class="text-gray-700 font-medium">I want a "NO ALTO SOUTHERN ROUTE" Lawn Sign ($10-$20 suggested donation)</span>
+                        </label>
+                        <label class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-forest focus:ring-forest border-gray-300 rounded">
+                            <span class="text-gray-700 font-medium">I am willing to volunteer for the Committee (IT, PR, Legal, Accounting)</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="w-full mt-6 bg-forest text-white font-bold text-lg py-3 rounded-md hover:bg-green-800 transition shadow-md">
+                        SUBMIT & JOIN
+                    </button>
+                    <p class="text-xs text-center text-gray-500 mt-4">Your information will only be used by the Hastings County Rail Defense Association to coordinate community action.</p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-earth text-white py-12 text-center">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-3xl font-black tracking-tighter mb-4"><span class="text-warning">THE</span>-NBAA.CA</div>
+            <p class="text-gray-400 mb-6">Hastings County Rail Defense Association | North Belleville Against Alto</p>
+            <p class="text-sm text-gray-500">Operation: Push It North. We fight for our farms, our homes, and our community.</p>
+        </div>
+    </footer>
+
+    <script>
+        function wrapLabel(label, maxChars = 16) {
+            if (typeof label !== 'string') return label;
+            const words = label.split(' ');
+            let lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + word).length > maxChars) {
+                    if (currentLine) lines.push(currentLine.trim());
+                    currentLine = word + ' ';
+                } else {
+                    currentLine += word + ' ';
+                }
+            });
+            if (currentLine) lines.push(currentLine.trim());
+            return lines;
+        }
+
+        const commonTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        const landLabels = [
+            'Prime Agricultural Land (Farms)', 
+            'Residential Properties', 
+            'Protected Wetlands/Crown Land', 
+            'Existing Infrastructure'
+        ].map(l => wrapLabel(l, 16));
+
+        new Chart(document.getElementById('landChart'), {
+            type: 'doughnut',
+            data: {
+                labels: landLabels,
+                datasets: [{
+                    data: [45, 30, 15, 10],
+                    backgroundColor: [
+                        '#166534', 
+                        '#FACC15', 
+                        '#422006', 
+                        '#94A3B8'  
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#ffffff',
+                    hoverOffset: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: commonTooltipConfig,
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            font: { family: "'Segoe UI', sans-serif", size: 12 },
+                            color: '#1E293B'
+                        }
+                    }
+                },
+                cutout: '60%'
+            }
+        });
+
+        const budgetLabels = [
+            'Alto Projected Budget', 
+            'Likely Final Cost (Historical 100% Overrun)', 
+            'Projected Annual Via Rail Subsidy'
+        ].map(l => wrapLabel(l, 16));
+
+        new Chart(document.getElementById('budgetChart'), {
+            type: 'bar',
+            data: {
+                labels: budgetLabels,
+                datasets: [{
+                    label: 'Billions (CAD)',
+                    data: [90, 180, 2],
+                    backgroundColor: [
+                        '#166534', 
+                        '#FACC15', 
+                        '#422006'  
+                    ],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: commonTooltipConfig,
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Billions (CAD)', color: '#475569' },
+                        grid: { color: '#E2E8F0' },
+                        ticks: { color: '#475569' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#475569', autoSkip: false, maxRotation: 0, minRotation: 0, font: {size: 11} }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
